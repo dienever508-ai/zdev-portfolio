@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>z.dev | Cyber Web & UI/UX Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: JetBrains Mono & Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            black: '#07070d',
+                            card: '#0f101a',
+                            cardHover: '#141624',
+                            blue: '#00d2ff',
+                            indigo: '#3b82f6',
+                            purple: '#a855f7',
+                            violet: '#7c3aed',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Latar belakang grid cyber tipis */
+        body {
+            background-color: #07070d;
+            background-image: 
+                linear-gradient(to right, rgba(168, 85, 247, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 210, 255, 0.06) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* Gaya Kartu Boxy Cyber ala SociaBuzz */
+        .cyber-box {
+            background-color: #0f101a;
+            border: 2px solid #262942;
+            border-radius: 6px; /* Sudut kotak tegas */
+            box-shadow: 5px 5px 0px #7c3aed;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+
+        .cyber-box:hover {
+            transform: translate(-2px, -2px);
+            border-color: #00d2ff;
+            box-shadow: 7px 7px 0px #00d2ff;
+        }
+
+        /* Variasi shadow biru */
+        .cyber-box-blue {
+            background-color: #0f101a;
+            border: 2px solid #3b82f6;
+            border-radius: 6px;
+            box-shadow: 5px 5px 0px #00d2ff;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+
+        .cyber-box-blue:hover {
+            transform: translate(-2px, -2px);
+            border-color: #a855f7;
+            box-shadow: 7px 7px 0px #a855f7;
+        }
+
+        /* Tombol Boxy Cyber */
+        .cyber-btn {
+            border-radius: 4px;
+            box-shadow: 4px 4px 0px #07070d;
+            transition: all 0.15s ease;
+        }
+
+        .cyber-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #07070d;
+        }
+    </style>
+</head>
+<body class="text-slate-100 font-sans antialiased selection:bg-cyber-purple selection:text-white overflow-x-hidden">
+
+    <!-- ================= NAVBAR BOXY ================= -->
+    <header class="sticky top-0 z-40 w-full bg-cyber-black/90 backdrop-blur-md border-b-2 border-cyber-violet/40">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo z.dev -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 bg-gradient-to-br from-cyber-blue to-cyber-purple border-2 border-white flex items-center justify-center font-mono font-bold text-cyber-black text-base rounded-[4px] shadow-[3px_3px_0px_#a855f7] group-hover:rotate-3 transition-transform">
+                        &gt;_
+                    </div>
+                    <span class="font-mono font-bold text-xl tracking-tight text-white">
+                        z<span class="text-cyber-blue">.</span><span class="text-cyber-purple">dev</span>
+                    </span>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-2 font-mono text-xs sm:text-sm">
+                    <a href="#tentang" class="px-3.5 py-2 border border-transparent hover:border-cyber-blue hover:bg-cyber-card text-slate-300 hover:text-cyber-blue rounded-[4px] transition-all">
+                        /tentang
+                    </a>
+                    <a href="#keahlian" class="px-3.5 py-2 border border-transparent hover:border-cyber-purple hover:bg-cyber-card text-slate-300 hover:text-cyber-purple rounded-[4px] transition-all">
+                        /keahlian
+                    </a>
+                    <a href="#proyek" class="px-3.5 py-2 border border-transparent hover:border-cyber-blue hover:bg-cyber-card text-slate-300 hover:text-cyber-blue rounded-[4px] transition-all">
+                        /proyek
+                    </a>
+                    <a href="#kontak" class="ml-2 px-4 py-2 bg-cyber-violet hover:bg-cyber-purple text-white font-bold border-2 border-cyber-blue rounded-[4px] shadow-[3px_3px_0px_#00d2ff] transition-all">
+                        KONTAK
+                    </a>
+                </nav>
+
+                <!-- Tombol Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden p-2.5 bg-cyber-card border-2 border-cyber-purple text-white rounded-[4px]">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cyber-card border-b-2 border-cyber-blue px-4 py-4 space-y-2 font-mono text-sm">
+            <a href="#tentang" class="mobile-link block px-4 py-2.5 bg-cyber-black border border-white/10 hover:border-cyber-blue rounded-[4px]">01. /tentang</a>
+            <a href="#keahlian" class="mobile-link block px-4 py-2.5 bg-cyber-black border border-white/10 hover:border-cyber-purple rounded-[4px]">02. /keahlian</a>
+            <a href="#proyek" class="mobile-link block px-4 py-2.5 bg-cyber-black border border-white/10 hover:border-cyber-blue rounded-[4px]">03. /proyek</a>
+            <a href="#kontak" class="mobile-link block px-4 py-2.5 bg-cyber-violet text-white font-bold border-2 border-cyber-blue rounded-[4px] text-center">04. /kontak</a>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
+
+        <!-- ================= HERO & BIO BENTO GRID (ALA SOCIABUZZ) ================= -->
+        <section id="tentang" class="space-y-6">
+            <!-- Baris 1: Banner Profil Utama & Kartu Bio -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Kotak Utama Hero (7 Kolom) -->
+                <div class="lg:col-span-7 cyber-box p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                    <!-- Tag Status -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 bg-cyber-black border border-cyber-blue text-cyber-blue font-mono text-xs font-bold rounded-[4px]">
+                            <span class="w-2 h-2 bg-cyber-blue animate-ping"></span>
+                            STATUS: ONLINE // SIAP NGODING
+                        </span>
+                        <span class="font-mono text-xs text-slate-400">ID: ZDEV-2026</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h1 class="font-display text-3xl sm:text-5xl font-bold text-white leading-tight">
+                            Yo! Gw <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-blue to-cyber-purple">z.dev</span>
+                        </h1>
+                        <p class="font-mono text-sm sm:text-base text-cyber-blue font-semibold">
+                            [ Web Developer & UI/UX Designer ]
+                        </p>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Selamat datang di markas digital gw. Gw ngerancang tampilan antarmuka yang tajam, modern, dan membangun website interaktif bernuansa futuristik.
+                        </p>
+                    </div>
+
+                    <!-- Tombol Aksi Kotak -->
+                    <div class="pt-6 mt-6 border-t border-white/10 flex flex-wrap gap-3">
+                        <a href="#proyek" class="cyber-btn px-5 py-3 bg-gradient-to-r from-cyber-indigo to-cyber-purple text-white font-mono text-xs sm:text-sm font-bold border-2 border-white flex items-center gap-2 hover:brightness-110">
+                            <span>LIHAT PROYEK</span>
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                        <a href="#kontak" class="cyber-btn px-5 py-3 bg-cyber-black text-cyber-blue font-mono text-xs sm:text-sm font-bold border-2 border-cyber-blue hover:bg-cyber-blue hover:text-cyber-black flex items-center gap-2">
+                            <span>HUBUNGI GW</span>
+                            <i class="fa-solid fa-terminal"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kotak Identitas / Bio Card ala SociaBuzz (5 Kolom) -->
+                <div class="lg:col-span-5 cyber-box-blue p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-4 pb-5 border-b border-white/10">
+                            <!-- Avatar Kotak -->
+                            <div class="w-16 h-16 bg-gradient-to-tr from-cyber-purple to-cyber-blue p-0.5 rounded-[4px] shrink-0">
+                                <div class="w-full h-full bg-cyber-black flex items-center justify-center font-mono font-bold text-2xl text-white">
+                                    Z
+                                </div>
+                            </div>
+                            <div>
+                                <h2 class="font-mono font-bold text-xl text-white">z.dev</h2>
+                                <p class="text-xs font-mono text-cyber-purple">Creator & Junior Dev</p>
+                            </div>
+                        </div>
+
+                        <!-- Detail Bio Personal -->
+                        <ul class="mt-5 space-y-3.5 text-sm">
+                            <li class="flex items-center gap-3 p-2.5 bg-cyber-black border border-white/10 rounded-[4px]">
+                                <span class="w-8 h-8 bg-cyber-indigo/20 border border-cyber-indigo text-cyber-blue flex items-center justify-center rounded-[4px] shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </span>
+                                <div>
+                                    <p class="text-[11px] font-mono text-slate-400">KOTA ASAL</p>
+                                    <p class="font-semibold text-white">Situbondo, Jawa Timur</p>
+                                </div>
+                            </li>
+
+                            <li class="flex items-center gap-3 p-2.5 bg-cyber-black border border-white/10 rounded-[4px]">
+                                <span class="w-8 h-8 bg-cyber-purple/20 border border-cyber-purple text-cyber-purple flex items-center justify-center rounded-[4px] shrink-0">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                </span>
+                                <div>
+                                    <p class="text-[11px] font-mono text-slate-400">STATUS PENDIDIKAN</p>
+                                    <p class="font-semibold text-white">Masih Pelajar SMP</p>
+                                </div>
+                            </li>
+
+                            <li class="flex items-center gap-3 p-2.5 bg-cyber-black border border-white/10 rounded-[4px]">
+                                <span class="w-8 h-8 bg-cyber-blue/20 border border-cyber-blue text-cyber-blue flex items-center justify-center rounded-[4px] shrink-0">
+                                    <i class="fa-solid fa-gamepad"></i>
+                                </span>
+                                <div>
+                                    <p class="text-[11px] font-mono text-slate-400">HOBI & FAVORIT</p>
+                                    <p class="font-semibold text-white">Pecinta Teh & Games 🍵🎮</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Baris 2: 3 Kotak Statistik (1 Tahun, 7+ Proyek, 100% Komitmen) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <!-- Stat 1 -->
+                <div class="cyber-box p-5 flex items-center justify-between">
+                    <div>
+                        <p class="font-mono text-xs text-cyber-blue uppercase">Pengalaman</p>
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">1 <span class="text-lg font-normal text-slate-300">Tahun</span></p>
+                    </div>
+                    <div class="w-12 h-12 bg-cyber-black border-2 border-cyber-blue flex items-center justify-center text-cyber-blue text-xl rounded-[4px]">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="cyber-box p-5 flex items-center justify-between">
+                    <div>
+                        <p class="font-mono text-xs text-cyber-purple uppercase">Proyek Selesai</p>
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">7+ <span class="text-lg font-normal text-slate-300">Karya</span></p>
+                    </div>
+                    <div class="w-12 h-12 bg-cyber-black border-2 border-cyber-purple flex items-center justify-center text-cyber-purple text-xl rounded-[4px]">
+                        <i class="fa-solid fa-folder-open"></i>
+                    </div>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="cyber-box p-5 flex items-center justify-between">
+                    <div>
+                        <p class="font-mono text-xs text-cyber-blue uppercase">Komitmen & Passion</p>
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">100%</p>
+                    </div>
+                    <div class="w-12 h-12 bg-cyber-black border-2 border-cyber-blue flex items-center justify-center text-cyber-blue text-xl rounded-[4px]">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= KEAHLIAN / SKILLS SECTION ================= -->
+        <section id="keahlian" class="cyber-box p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b-2 border-white/10">
+                <div>
+                    <span class="font-mono text-xs text-cyber-purple uppercase tracking-widest">// SKILL_MATRIX</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Keahlian & Tech Stack</h2>
+                </div>
+                <span class="font-mono text-xs px-3 py-1.5 bg-cyber-black border border-cyber-purple text-cyber-purple rounded-[4px] w-fit">
+                    LEVELING UP EVERYDAY
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Skill 1: UI/UX Design (95%) -->
+                <div class="p-4 bg-cyber-black border-2 border-cyber-purple/60 rounded-[4px] space-y-3">
+                    <div class="flex items-center justify-between font-mono">
+                        <span class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-pen-nib text-cyber-purple"></i> UI/UX Design
+                        </span>
+                        <span class="px-2 py-0.5 bg-cyber-purple text-white text-xs font-bold rounded-[2px]">95%</span>
+                    </div>
+                    <div class="w-full h-4 bg-cyber-card border border-white/20 p-0.5 rounded-[2px]">
+                        <div class="h-full bg-gradient-to-r from-cyber-purple to-cyber-blue" style="width: 95%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 2: HTML5, CSS3 & Tailwind CSS (69%) -->
+                <div class="p-4 bg-cyber-black border-2 border-cyber-blue/60 rounded-[4px] space-y-3">
+                    <div class="flex items-center justify-between font-mono">
+                        <span class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-brands fa-html5 text-cyber-blue"></i> HTML5, CSS3 & Tailwind CSS
+                        </span>
+                        <span class="px-2 py-0.5 bg-cyber-blue text-cyber-black text-xs font-bold rounded-[2px]">69%</span>
+                    </div>
+                    <div class="w-full h-4 bg-cyber-card border border-white/20 p-0.5 rounded-[2px]">
+                        <div class="h-full bg-gradient-to-r from-cyber-blue to-cyber-indigo" style="width: 69%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 3: JavaScript / JS (45%) -->
+                <div class="p-4 bg-cyber-black border-2 border-cyber-blue/60 rounded-[4px] space-y-3">
+                    <div class="flex items-center justify-between font-mono">
+                        <span class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-brands fa-js text-cyber-blue"></i> JavaScript (JS)
+                        </span>
+                        <span class="px-2 py-0.5 bg-cyber-blue text-cyber-black text-xs font-bold rounded-[2px]">45%</span>
+                    </div>
+                    <div class="w-full h-4 bg-cyber-card border border-white/20 p-0.5 rounded-[2px]">
+                        <div class="h-full bg-gradient-to-r from-cyber-indigo to-cyber-purple" style="width: 45%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 4: React JS (30%) -->
+                <div class="p-4 bg-cyber-black border-2 border-cyber-purple/60 rounded-[4px] space-y-3">
+                    <div class="flex items-center justify-between font-mono">
+                        <span class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-brands fa-react text-cyber-purple"></i> React JS
+                        </span>
+                        <span class="px-2 py-0.5 bg-cyber-purple text-white text-xs font-bold rounded-[2px]">30%</span>
+                    </div>
+                    <div class="w-full h-4 bg-cyber-card border border-white/20 p-0.5 rounded-[2px]">
+                        <div class="h-full bg-gradient-to-r from-cyber-purple to-cyber-blue" style="width: 30%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PROYEK TERBARU (KLIK & KUNJUNGI) ================= -->
+        <section id="proyek" class="space-y-6">
+            <div class="cyber-box p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span class="font-mono text-xs text-cyber-blue uppercase tracking-widest">// LATEST_PROJECTS</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Proyek Terbaru</h2>
+                </div>
+                <p class="font-mono text-xs text-slate-400">
+                    Klik kartu proyek di bawah untuk langsung mengunjungi link karya!
+                </p>
+            </div>
+
+            <!-- 
+                GRID KARTU PROYEK (BISA DIKLIK & DIKUNJUNGI)
+                Cara edit link proyek: ganti bagian href="https://..." pada masing-masing tag <a> di bawah ini!
+            -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- PROYEK 1 (Ganti href dengan link proyek asli kamu) -->
+                <a href="https://github.com/dienever508-ai" target="_blank" rel="noopener noreferrer" class="cyber-box group flex flex-col justify-between overflow-hidden block">
+                    <div>
+                        <div class="relative h-44 bg-cyber-black border-b-2 border-white/10 overflow-hidden">
+                            <img 
+                                src="https://placehold.co/600x400/07070d/00d2ff?text=PROYEK+%2301" 
+                                onerror="this.src='https://placehold.co/600x400/07070d/ffffff?text=Project+1'"
+                                alt="Preview Proyek 1" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            >
+                            <span class="absolute top-3 left-3 px-2.5 py-1 bg-cyber-black border border-cyber-blue text-cyber-blue font-mono text-xs font-bold rounded-[3px]">
+                                UI/UX & WEB
+                            </span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-cyber-blue transition-colors">
+                                Cyber Landing Page
+                            </h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Desain antarmuka website modern bertema futuristik dengan layout responsif dan animasi halus.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2">
+                        <div class="w-full py-2.5 px-4 bg-cyber-black group-hover:bg-cyber-blue text-cyber-blue group-hover:text-cyber-black border-2 border-cyber-blue font-mono text-xs font-bold rounded-[4px] flex items-center justify-between transition-colors">
+                            <span>KUNJUNGI PROYEK</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- PROYEK 2 (Ganti href dengan link proyek asli kamu) -->
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="cyber-box group flex flex-col justify-between overflow-hidden block">
+                    <div>
+                        <div class="relative h-44 bg-cyber-black border-b-2 border-white/10 overflow-hidden">
+                            <img 
+                                src="https://placehold.co/600x400/07070d/a855f7?text=PROYEK+%2302" 
+                                onerror="this.src='https://placehold.co/600x400/07070d/ffffff?text=Project+2'"
+                                alt="Preview Proyek 2" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            >
+                            <span class="absolute top-3 left-3 px-2.5 py-1 bg-cyber-black border border-cyber-purple text-cyber-purple font-mono text-xs font-bold rounded-[3px]">
+                                UI/UX DESIGN
+                            </span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-cyber-purple transition-colors">
+                                Game Store Concept UI
+                            </h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Eksplorasi desain aplikasi katalog dan top-up game dengan gaya neon dark mode yang tajam.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2">
+                        <div class="w-full py-2.5 px-4 bg-cyber-black group-hover:bg-cyber-purple text-cyber-purple group-hover:text-white border-2 border-cyber-purple font-mono text-xs font-bold rounded-[4px] flex items-center justify-between transition-colors">
+                            <span>KUNJUNGI PROYEK</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- PROYEK 3 (Ganti href dengan link proyek asli kamu) -->
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="cyber-box group flex flex-col justify-between overflow-hidden block">
+                    <div>
+                        <div class="relative h-44 bg-cyber-black border-b-2 border-white/10 overflow-hidden">
+                            <img 
+                                src="https://placehold.co/600x400/07070d/3b82f6?text=PROYEK+%2303" 
+                                onerror="this.src='https://placehold.co/600x400/07070d/ffffff?text=Project+3'"
+                                alt="Preview Proyek 3" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            >
+                            <span class="absolute top-3 left-3 px-2.5 py-1 bg-cyber-black border border-cyber-blue text-cyber-blue font-mono text-xs font-bold rounded-[3px]">
+                                WEB APP
+                            </span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-cyber-blue transition-colors">
+                                Tea & Chill Timer Web
+                            </h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Aplikasi web sederhana untuk menemani waktu menyeduh teh sambil bermain game atau belajar ngoding.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2">
+                        <div class="w-full py-2.5 px-4 bg-cyber-black group-hover:bg-cyber-blue text-cyber-blue group-hover:text-cyber-black border-2 border-cyber-blue font-mono text-xs font-bold rounded-[4px] flex items-center justify-between transition-colors">
+                            <span>KUNJUNGI PROYEK</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- ================= KONTAK & TEMUKAN SAYA (GITHUB & IG SAJA) ================= -->
+        <section id="kontak" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Kotak Email & Sosmed (5 Kolom) -->
+            <div class="lg:col-span-5 cyber-box-blue p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                    <span class="font-mono text-xs text-cyber-blue uppercase tracking-widest">// CONNECT_WITH_ME</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Ajak Kolaborasi</h2>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Punya ide seru, mau mabar, atau butuh bantuan desain UI/UX & website? Langsung kontak gw aja!
+                    </p>
+
+                    <!-- Kotak Email dengan Fitur Copy -->
+                    <div class="p-4 bg-cyber-black border-2 border-cyber-purple rounded-[4px] space-y-2">
+                        <p class="font-mono text-[11px] text-slate-400">EMAIL LANGSUNG</p>
+                        <div class="flex items-center justify-between gap-2">
+                            <a href="mailto:jeckg048@gmail.com" class="font-mono text-sm sm:text-base font-bold text-white hover:text-cyber-blue truncate">
+                                jeckg048@gmail.com
+                            </a>
+                            <button id="copy-email-btn" type="button" title="Salin Email" class="px-3 py-1.5 bg-cyber-purple hover:bg-cyber-violet text-white font-mono text-xs font-bold rounded-[4px] shrink-0 transition-colors">
+                                <i class="fa-regular fa-copy mr-1"></i> SALIN
+                            </button>
+                        </div>
+                        <p id="copy-toast" class="hidden font-mono text-xs text-cyber-blue pt-1">
+                            ✓ Email berhasil disalin ke clipboard!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- TEMUKAN SAYA: HANYA GITHUB & INSTAGRAM -->
+                <div class="pt-4 border-t border-white/10 space-y-3">
+                    <p class="font-mono text-xs text-slate-400 uppercase tracking-wider">Temukan Saya di:</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <!-- GANTI HREF DENGAN LINK GITHUB KAMU -->
+                        <a href="https://github.com/dienever508-ai" target="_blank" rel="noopener noreferrer" class="cyber-btn p-3.5 bg-cyber-black hover:bg-cyber-blue text-white hover:text-cyber-black border-2 border-cyber-blue flex items-center justify-center gap-2.5 font-mono text-sm font-bold transition-colors">
+                            <i class="fa-brands fa-github text-lg"></i>
+                            <span>GitHub</span>
+                        </a>
+
+                        <!-- GANTI HREF DENGAN LINK INSTAGRAM KAMU -->
+                        <a href="https:www.instagram.com/z_evrywhre/" target="_blank" rel="noopener noreferrer" class="cyber-btn p-3.5 bg-cyber-black hover:bg-cyber-purple text-white border-2 border-cyber-purple flex items-center justify-center gap-2.5 font-mono text-sm font-bold transition-colors">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                            <span>Instagram</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kotak Form Kirim Pesan (7 Kolom) -->
+            <div class="lg:col-span-7 cyber-box p-6 sm:p-8">
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-5 flex items-center gap-2">
+                    <i class="fa-solid fa-paper-plane text-cyber-purple"></i> Kirim Pesan Cepat
+                </h3>
+
+                <form id="contact-form" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="sender-name" class="block font-mono text-xs text-slate-300 mb-1.5">NAMA KAMU</label>
+                            <input type="text" id="sender-name" required placeholder="Masukkan nama..." class="w-full px-3.5 py-2.5 bg-cyber-black border-2 border-white/15 focus:border-cyber-blue text-white text-sm rounded-[4px] focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="sender-email" class="block font-mono text-xs text-slate-300 mb-1.5">EMAIL KAMU</label>
+                            <input type="email" id="sender-email" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 bg-cyber-black border-2 border-white/15 focus:border-cyber-blue text-white text-sm rounded-[4px] focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="sender-msg" class="block font-mono text-xs text-slate-300 mb-1.5">PESAN</label>
+                        <textarea id="sender-msg" rows="4" required placeholder="Tulis pesan kamu buat z.dev di sini..." class="w-full px-3.5 py-2.5 bg-cyber-black border-2 border-white/15 focus:border-cyber-purple text-white text-sm rounded-[4px] focus:outline-none resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="cyber-btn w-full py-3.5 px-6 bg-gradient-to-r from-cyber-blue to-cyber-purple text-cyber-black font-mono text-sm font-bold border-2 border-white hover:brightness-110 flex items-center justify-center gap-2">
+                        <span>KIRIM PESAN KE Z.DEV</span>
+                        <i class="fa-solid fa-bolt"></i>
+                    </button>
+                </form>
+
+                <!-- Pesan Konfirmasi Form -->
+                <div id="form-success" class="hidden mt-4 p-3.5 bg-cyber-black border-2 border-cyber-blue text-cyber-blue font-mono text-xs rounded-[4px]">
+                    <i class="fa-solid fa-circle-check mr-1.5"></i> Pesan terkirim! Makasih udah mampir ke portofolio z.dev.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="border-t-2 border-cyber-violet/40 bg-cyber-black py-6 px-4 mt-12">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-xs text-slate-400">
+            <p>© 2026 <span class="text-white font-bold">z.dev</span> — Situbondo, Indonesia.</p>
+            <p>Ditenagai oleh <span class="text-cyber-blue">Teh</span> & <span class="text-cyber-purple">Kode</span>.</p>
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT INTERAKTIF ================= -->
+    <script>
+        // Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Tombol Salin Email (jeckg048@gmail.com)
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        const copyToast = document.getElementById('copy-toast');
+
+        copyEmailBtn.addEventListener('click', () => {
+            const tempInput = document.createElement('input');
+            tempInput.value = 'jeckg048@gmail.com';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            copyToast.classList.remove('hidden');
+            setTimeout(() => {
+                copyToast.classList.add('hidden');
+            }, 3000);
+        });
+
+        // Simulasi Kirim Form Kontak
+        const contactForm = document.getElementById('contact-form');
+        const formSuccess = document.getElementById('form-success');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formSuccess.classList.remove('hidden');
+            contactForm.reset();
+            setTimeout(() => {
+                formSuccess.classList.add('hidden');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
